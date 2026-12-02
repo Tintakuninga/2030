@@ -42,6 +42,7 @@ const dataListContainer = document.getElementById('dataListContainer');
 const totalCount = document.getElementById('totalCount');
 const activeCountEl = document.getElementById('activeCount');
 const xCountEl = document.getElementById('xCount');
+const verifKKCountEl = document.getElementById('verifKKCount');
 const rawInput = document.getElementById('rawInput');
 const toast = document.getElementById('toast');
 const htmlEl = document.documentElement;
@@ -213,11 +214,13 @@ function renderList() {
     
     const total = list.length;
     const totalX = list.filter(item => item.marked).length;
-    const totalAktif = total - totalX;
+    const totalVerifKK = list.filter(item => item.verifKK).length;
+    const totalAktif = list.filter(item => !item.marked && !item.verifKK).length;
 
-    if (typeof totalCount !== 'undefined') totalCount.textContent = total;
-    if (typeof activeCountEl !== 'undefined') activeCountEl.textContent = totalAktif;
-    if (typeof xCountEl !== 'undefined') xCountEl.textContent = totalX;
+    if (typeof totalCount !== 'undefined' && totalCount) totalCount.textContent = total;
+    if (typeof activeCountEl !== 'undefined' && activeCountEl) activeCountEl.textContent = totalAktif;
+    if (typeof xCountEl !== 'undefined' && xCountEl) xCountEl.textContent = totalX;
+    if (verifKKCountEl) verifKKCountEl.textContent = totalVerifKK;
     
     if (total === 0) {
         dataListContainer.innerHTML = '';
