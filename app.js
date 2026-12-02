@@ -246,8 +246,8 @@ function renderList() {
         } else {
             if (item.highlighted) {
                 rowClass += "bg-amber-500/10 dark:bg-amber-500/20 border-l-4 border-amber-500 ";
-            } else if (item.verifKK) {+ Catatan
-                rowClass += "bg-purple-500/5 dark:bg-purple-500/10 border-l-4 border-purple-500 ";+ Catatan
+            } else if (item.verifKK) {
+                rowClass += "bg-purple-500/5 dark:bg-purple-500/10 border-l-4 border-purple-500 ";
             }
             if (isCopiedToday) {
                 rowClass += "copied-today-item";
