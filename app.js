@@ -261,8 +261,8 @@ function renderList() {
 
         const rawVal = item.val || "";
         let maskedVal = rawVal;
-        if (rawVal.length > 5) {
-            maskedVal = rawVal.substring(0, 3) + 'xx' + rawVal.substring(rawVal.length - 2);
+        if (rawVal.length > 6) {
+            maskedVal = rawVal.substring(0, 3) + 'xx' + rawVal.substring(rawVal.length - 3);
         }
 
         return `
