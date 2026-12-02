@@ -197,7 +197,7 @@ document.getElementById('btnLoadData').onclick = () => {
     const lines = text.split('\n')
                       .map(l => l.trim())
                       .filter(l => l.length > 0)
-                      .map(val => ({ val, marked: false, highlighted: false, lastCopied: "" }));
+                      .map(val => ({ val, marked: false, highlighted: false, lastCopied: "", verifKK: false }));
 
     appState.tabs[appState.currentTab] = lines;
     appState.original[appState.currentTab] = JSON.parse(JSON.stringify(lines));
@@ -246,10 +246,12 @@ function renderList() {
         } else {
             if (item.highlighted) {
                 rowClass += "bg-amber-500/10 dark:bg-amber-500/20 border-l-4 border-amber-500 ";
+            } else if (item.verifKK) {+ Catatan
+                rowClass += "bg-purple-500/5 dark:bg-purple-500/10 border-l-4 border-purple-500 ";+ Catatan
             }
             if (isCopiedToday) {
                 rowClass += "copied-today-item";
-            } else if (!item.highlighted) {
+            } else if (!item.highlighted && !item.verifKK) {
                 rowClass += "hover:bg-indigo-50/20 dark:hover:bg-indigo-950/10";
             }
         }
@@ -272,9 +274,15 @@ function renderList() {
                 </div>
                 
                 ${isCopiedToday ? `<span class="text-[9px] px-1.5 sm:px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400 font-bold uppercase tracking-wider flex items-center shrink-0"><i class="fa-solid fa-check-double sm:mr-1"></i><span class="hidden sm:inline">Selesai</span></span>` : ''}
+                ${item.verifKK ? `<span class="text-[9px] px-1.5 sm:px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950/50 dark:text-purple-400 font-bold uppercase tracking-wider flex items-center shrink-0"><i class="fa-solid fa-address-card mr-1 hidden sm:inline"></i>Verif KK</span>` : ''}
             </div>
             
             <div class="flex gap-1 sm:gap-2 ml-2">
+
+                <button onclick="toggleVerifKK(${idx})" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border ${item.verifKK ? 'bg-purple-600 border-purple-600 text-white shadow-md shadow-purple-500/20' : 'border-slate-300 dark:border-slate-600 text-slate-400 hover:border-purple-500 hover:text-purple-500'} transition cursor-pointer shrink-0" title="Tandai Verif KK">+ Catatan
+                    <i class="fa-solid fa-address-card text-xs sm:text-sm"></i>+ Catatan
+                </button>
+
                 <button onclick="toggleHighlight(${idx})" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border ${item.highlighted ? 'bg-amber-500 border-amber-500 text-white shadow-md shadow-amber-500/20' : 'border-slate-300 dark:border-slate-600 text-slate-400 hover:border-amber-500 hover:text-amber-500'} transition cursor-pointer shrink-0" title="Beri Penanda Warna">
                     <i class="fa-solid fa-highlighter text-xs sm:text-sm"></i>
                 </button>
@@ -303,6 +311,28 @@ function renderList() {
     `}).join('');
 }
 
+window.toggleVerifKK = function(idx) {
+    const list = appState.tabs[appState.currentTab];
+    const item = list.splice(idx, 1)[0];
+    item.verifKK = !item.verifKK;
+
+    if (item.verifKK) {
+        list.push(item);
+    } else {
+        if (item.marked) {
+            const firstVerifIdx = list.findIndex(i => i.verifKK);
+            if (firstVerifIdx === -1) { list.push(item); }
+            else { list.splice(firstVerifIdx, 0, item); }
+        } else {
+            const firstBottomIdx = list.findIndex(i => i.marked || i.verifKK);
+            if (firstBottomIdx === -1) { list.push(item); }
+            else { list.splice(firstBottomIdx, 0, item); }
+        }
+    }
+    saveState();
+    renderList();
+}
+
 window.toggleHighlight = function(idx) {
     const list = appState.tabs[appState.currentTab];
     list[idx].highlighted = !list[idx].highlighted;
@@ -314,13 +344,17 @@ window.toggleMark = function(idx) {
     const list = appState.tabs[appState.currentTab];
     const item = list.splice(idx, 1)[0];
     item.marked = !item.marked;
-    
-    if (item.marked) {
+
+    if (item.verifKK) {
         list.push(item);
+    } else if (item.marked) {
+        const firstVerifIdx = list.findIndex(i => i.verifKK);
+        if (firstVerifIdx === -1) { list.push(item); }
+        else { list.splice(firstVerifIdx, 0, item); }
     } else {
-        const firstXIdx = list.findIndex(i => i.marked);
-        if (firstXIdx === -1) { list.push(item); } 
-        else { list.splice(firstXIdx, 0, item); }
+        const firstBottomIdx = list.findIndex(i => i.marked || i.verifKK);
+        if (firstBottomIdx === -1) { list.push(item); } 
+        else { list.splice(firstBottomIdx, 0, item); }
     }
     saveState();
     renderList();
@@ -343,10 +377,14 @@ window.copyData = function(val, idx) {
 window.markUsed = function(idx) {
     const list = appState.tabs[appState.currentTab];
     const item = list.splice(idx, 1)[0];
-    
-    const firstXIdx = list.findIndex(i => i.marked);
-    if (firstXIdx === -1) { list.push(item); } 
-    else { list.splice(firstXIdx, 0, item); }
+
+    if (item.verifKK) {
+        list.push(item);
+    } else {
+        const firstBottomIdx = list.findIndex(i => i.marked || i.verifKK);
+        if (firstBottomIdx === -1) { list.push(item); } 
+        else { list.splice(firstBottomIdx, 0, item); }
+    }
     saveState();
     renderList();
 }
@@ -447,8 +485,9 @@ document.getElementById('fileImport').onchange = (e) => {
 
 document.getElementById('btnShuffle').onclick = () => {
     const list = appState.tabs[appState.currentTab];
-    const activeItems = list.filter(i => !i.marked);
-    const xItems = list.filter(i => i.marked);
+    const activeItems = list.filter(i => !i.marked && !i.verifKK);
+    const xItems = list.filter(i => i.marked && !i.verifKK);
+    const verifKKItems = list.filter(i => i.verifKK);
     
     if (activeItems.length <= 1) return;
     
@@ -457,22 +496,27 @@ document.getElementById('btnShuffle').onclick = () => {
         [activeItems[i], activeItems[j]] = [activeItems[j], activeItems[i]];
     }
     
-    appState.tabs[appState.currentTab] = [...activeItems, ...xItems];
+    appState.tabs[appState.currentTab] = [...activeItems, ...xItems, ...verifKKItems];
     saveState();
     renderList();
 };
 
 document.getElementById('btnReset').onclick = () => {
-    if (confirm(`Reset urutan data ${categories[appState.currentTab]} ke awal dan bersihkan semua tanda?`)) {
-        
+    if (confirm(`Reset urutan data ${categories[appState.currentTab]} ke awal dan bersihkan tanda? (Data Verif KK tetap dipertahankan di bawah)`)) {
+        const currentList = appState.tabs[appState.currentTab] || [];
+        const verifKKSet = new Set(currentList.filter(i => i.verifKK).map(i => i.val));
         const resetData = appState.original[appState.currentTab].map(item => ({
             val: item.val,
             marked: false,
             highlighted: false,
-            lastCopied: ""
+            lastCopied: "",
+            verifKK: verifKKSet.has(item.val)
         }));
 
-        appState.tabs[appState.currentTab] = JSON.parse(JSON.stringify(resetData));
+        const normalItems = resetData.filter(i => !i.verifKK);
+        const verifKKItems = resetData.filter(i => i.verifKK);
+
+        appState.tabs[appState.currentTab] = JSON.parse(JSON.stringify([...normalItems, ...verifKKItems]));
         appState.original[appState.currentTab] = JSON.parse(JSON.stringify(resetData));
         
         saveState();
@@ -483,7 +527,6 @@ document.getElementById('btnReset').onclick = () => {
 
 document.getElementById('btnClear').onclick = () => {
     const inputCode = prompt("Masukkan kode keamanan untuk menghapus data:");
-    //Code Penghapusan
     if (inputCode === "221HGE") {
         
         const currentName = categories[appState.currentTab];
@@ -577,15 +620,15 @@ document.getElementById('btnAddEditData').onclick = () => {
     const lines = text.split('\n')
                     .map(l => l.trim())
                     .filter(l => l.length > 0)
-                    .map(val => ({ val, marked: false, highlighted: false, lastCopied: "" }));
+                    .map(val => ({ val, marked: false, highlighted: false, lastCopied: "", verifKK: false }));
 
     const list = appState.tabs[appState.currentTab];
-    const firstXIdx = list.findIndex(i => i.marked);
+    const firstBottomIdx = list.findIndex(i => i.marked || i.verifKK);
     
-    if (firstXIdx === -1) {
+    if (firstBottomIdx === -1) {
         list.push(...lines);
     } else {
-        list.splice(firstXIdx, 0, ...lines);
+        list.splice(firstBottomIdx, 0, ...lines);
     }
 
     appState.original[appState.currentTab] = JSON.parse(JSON.stringify(list));
@@ -600,7 +643,7 @@ document.getElementById('btnAddEditData').onclick = () => {
     toast.classList.remove('opacity-0');
     setTimeout(() => {
         toast.classList.add('opacity-0');
-        setTimeout(() => toast.textContent = "TELAH DISALIN!", 300); // Kembalikan teks asli toast
+        setTimeout(() => toast.textContent = "TELAH DISALIN!", 300);
     }, 1500);
 };
 
