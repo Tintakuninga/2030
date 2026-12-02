@@ -279,8 +279,8 @@ function renderList() {
             
             <div class="flex gap-1 sm:gap-2 ml-2">
 
-                <button onclick="toggleVerifKK(${idx})" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border ${item.verifKK ? 'bg-purple-600 border-purple-600 text-white shadow-md shadow-purple-500/20' : 'border-slate-300 dark:border-slate-600 text-slate-400 hover:border-purple-500 hover:text-purple-500'} transition cursor-pointer shrink-0" title="Tandai Verif KK">+ Catatan
-                    <i class="fa-solid fa-address-card text-xs sm:text-sm"></i>+ Catatan
+                <button onclick="toggleVerifKK(${idx})" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border ${item.verifKK ? 'bg-purple-600 border-purple-600 text-white shadow-md shadow-purple-500/20' : 'border-slate-300 dark:border-slate-600 text-slate-400 hover:border-purple-500 hover:text-purple-500'} transition cursor-pointer shrink-0" title="Tandai Verif KK">
+                    <i class="fa-solid fa-address-card text-xs sm:text-sm"></i>
                 </button>
 
                 <button onclick="toggleHighlight(${idx})" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border ${item.highlighted ? 'bg-amber-500 border-amber-500 text-white shadow-md shadow-amber-500/20' : 'border-slate-300 dark:border-slate-600 text-slate-400 hover:border-amber-500 hover:text-amber-500'} transition cursor-pointer shrink-0" title="Beri Penanda Warna">
