@@ -277,12 +277,12 @@ function renderList() {
                 </div>
                 
                 ${isCopiedToday ? `<span class="text-[9px] px-1.5 sm:px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400 font-bold uppercase tracking-wider flex items-center shrink-0"><i class="fa-solid fa-check-double sm:mr-1"></i><span class="hidden sm:inline">Selesai</span></span>` : ''}
-                ${item.verifKK ? `<span class="text-[9px] px-1.5 sm:px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950/50 dark:text-purple-400 font-bold uppercase tracking-wider flex items-center shrink-0"><i class="fa-solid fa-address-card mr-1 hidden sm:inline"></i>Verif KK</span>` : ''}
+                ${item.verifKK ? `<span class="text-[9px] px-1.5 sm:px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950/50 dark:text-purple-400 font-bold uppercase tracking-wider flex items-center shrink-0"><i class="fa-solid fa-address-card mr-1 hidden sm:inline"></i>Verif K</span>` : ''}
             </div>
             
             <div class="flex gap-1 sm:gap-2 ml-2">
 
-                <button onclick="toggleVerifKK(${idx})" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border ${item.verifKK ? 'bg-purple-600 border-purple-600 text-white shadow-md shadow-purple-500/20' : 'border-slate-300 dark:border-slate-600 text-slate-400 hover:border-purple-500 hover:text-purple-500'} transition cursor-pointer shrink-0" title="Tandai Verif KK">
+                <button onclick="toggleVerifKK(${idx})" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border ${item.verifKK ? 'bg-purple-600 border-purple-600 text-white shadow-md shadow-purple-500/20' : 'border-slate-300 dark:border-slate-600 text-slate-400 hover:border-purple-500 hover:text-purple-500'} transition cursor-pointer shrink-0" title="Beri Tandai K">
                     <i class="fa-solid fa-address-card text-xs sm:text-sm"></i>
                 </button>
 
@@ -505,7 +505,7 @@ document.getElementById('btnShuffle').onclick = () => {
 };
 
 document.getElementById('btnReset').onclick = () => {
-    if (confirm(`Reset urutan data ${categories[appState.currentTab]} ke awal dan bersihkan tanda? (Data Verif KK tetap dipertahankan di bawah)`)) {
+    if (confirm(`Reset urutan data ${categories[appState.currentTab]} ke awal dan bersihkan tanda? (Tanda Verif K tetap dipertahankan di bawah)`)) {
         const currentList = appState.tabs[appState.currentTab] || [];
         const verifKKSet = new Set(currentList.filter(i => i.verifKK).map(i => i.val));
         const resetData = appState.original[appState.currentTab].map(item => ({
@@ -530,7 +530,7 @@ document.getElementById('btnReset').onclick = () => {
 
 document.getElementById('btnClear').onclick = () => {
     const inputCode = prompt("Masukkan kode keamanan untuk menghapus data:");
-    if (inputCode === "221HGE") {
+    if (inputCode === "582220") {
         
         const currentName = categories[appState.currentTab];
         if (confirm(`Hapus seluruh data kategori [${currentName}]? Tab lainnya TIDAK akan terhapus.`)) {
