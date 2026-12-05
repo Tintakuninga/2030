@@ -277,7 +277,7 @@ function renderList() {
                 </div>
                 
                 ${isCopiedToday ? `<span class="text-[9px] px-1.5 sm:px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400 font-bold uppercase tracking-wider flex items-center shrink-0"><i class="fa-solid fa-check-double sm:mr-1"></i><span class="hidden sm:inline">Selesai</span></span>` : ''}
-                ${item.verifKK ? `<span class="text-[9px] px-1.5 sm:px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950/50 dark:text-purple-400 font-bold uppercase tracking-wider flex items-center shrink-0"><i class="fa-solid fa-address-card mr-1 hidden sm:inline"></i>Verif K</span>` : ''}
+                ${item.verifKK ? `<span class="text-[9px] px-1.5 sm:px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950/50 dark:text-purple-400 font-bold uppercase tracking-wider flex items-center shrink-0"><i class="fa-solid fa-address-card mr-1 hidden sm:inline"></i>Dibatasi</span>` : ''}
             </div>
             
             <div class="flex gap-1 sm:gap-2 ml-2">
@@ -286,7 +286,7 @@ function renderList() {
                     <i class="fa-solid fa-address-card text-xs sm:text-sm"></i>
                 </button>
 
-                <button onclick="toggleHighlight(${idx})" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border ${item.highlighted ? 'bg-amber-500 border-amber-500 text-white shadow-md shadow-amber-500/20' : 'border-slate-300 dark:border-slate-600 text-slate-400 hover:border-amber-500 hover:text-amber-500'} transition cursor-pointer shrink-0" title="Beri Penanda Warna">
+                <button onclick="toggleHighlight(${idx})" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg border ${item.highlighted ? 'bg-amber-500 border-amber-500 text-white shadow-md shadow-amber-500/20' : 'border-slate-300 dark:border-slate-600 text-slate-400 hover:border-amber-500 hover:text-amber-500'} transition cursor-pointer shrink-0" title="Beri Markup">
                     <i class="fa-solid fa-highlighter text-xs sm:text-sm"></i>
                 </button>
 
